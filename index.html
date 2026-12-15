@@ -908,6 +908,17 @@ header p{color:#9db7d6}
 
 
 
+/* Ficha interactiva de las observaciones del boxplot */
+.box-record-tooltip{position:fixed;z-index:10050;max-width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:12px 14px;background:#091c31;color:#dceeff;border:1px solid #527da3;border-radius:10px;box-shadow:0 6px 25px #0007;font:12px/1.5 Inter,Segoe UI,Arial,sans-serif;pointer-events:none;overflow-wrap:anywhere}
+.box-record-tooltip[hidden]{display:none!important}
+.box-record-tooltip.pinned{pointer-events:auto}
+.box-record-tooltip strong{display:block;color:#fff;font-size:14px;margin-bottom:6px}
+.box-record-tooltip small{display:block;color:#9fd4f2;font-size:10px;margin-top:7px}
+.box-record-tooltip a{display:block;color:#67d7ff;margin-top:7px}
+.box-tooltip-controls{display:flex;gap:8px;margin-top:6px}
+.box-record-tooltip button{font-size:10px;padding:5px 10px;box-shadow:none}
+.box-tooltip-close{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -1037,8 +1048,8 @@ header p{color:#9db7d6}
    
    <div class="chartgrid-3">
     <div><h3>Coeficiente de Variación (CV %)</h3><div class="chartbox"><canvas id="dispersionComparisonChart"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">El CV es la desviación estándar dividida por la media, en porcentaje. Un CV mayor indica más dispersión relativa.</div></details></div>
-    <div><h3>Dispersión del Valor Económico (USD)</h3><div class="chartbox"><canvas id="box"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">La caja contiene el 50% central de los precios y la línea interior es la mediana. Los bigotes de este gráfico llegan al mínimo y máximo observados; consulta el conteo de atípicos de Tukey en el resumen.</div></details></div>
-    <div><h3>Dispersión del Metraje (m²)</h3><div class="chartbox"><canvas id="boxArea"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">La caja contiene el 50% central de metrajes. La mediana es la línea interior; los bigotes de este gráfico llegan al mínimo y máximo observados.</div></details></div>
+    <div><h3>Dispersión del Valor Económico (USD)</h3><div class="chartbox"><canvas id="box"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">La caja contiene el 50% central de los precios y la línea interior es la mediana. Los bigotes de este gráfico llegan al mínimo y máximo observados; consulta el conteo de atípicos de Tukey en el resumen. Pasa el cursor sobre un punto para consultar el ID y sus datos; haz clic para fijar la ficha. Si hay puntos cercanos, recórrelos con las flechas.</div></details></div>
+    <div><h3>Dispersión del Metraje (m²)</h3><div class="chartbox"><canvas id="boxArea"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">La caja contiene el 50% central de metrajes. La mediana es la línea interior; los bigotes de este gráfico llegan al mínimo y máximo observados. Pasa el cursor sobre un punto para consultar el ID y sus datos; haz clic para fijar la ficha. Si hay puntos cercanos, recórrelos con las flechas.</div></details></div>
    </div>
    <h3 class="spread-group-title">Varianza muestral</h3>
    
@@ -1097,7 +1108,7 @@ header p{color:#9db7d6}
  <div class="chartbox"><canvas id="sqmHist"></canvas></div>
  <details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Cada barra representa un intervalo de igual amplitud. Ajusta las clases o escribe una amplitud y aplícala. Todos los datos válidos entran en los intervalos, incluido el máximo.</div></details>
  <details class="academic-details"><summary>Tabla de frecuencias</summary><div class="academic-content tablewrap"><table class="hist-table"><thead><tr><th>Intervalo (USD/m²)</th><th>fᵢ</th><th>Fᵢ</th><th>hᵢ (%)</th></tr></thead><tbody id="sqmHistFrequencyBody"></tbody></table></div></details></div>
-    <div><h3>Boxplot comparativo por parroquia (USD/m²)</h3><div class="chartbox"><canvas id="parishBox"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Compara las medianas, cuartiles y extremos observados del precio unitario entre parroquias; considera el número de registros.</div></details></div>
+    <div><h3>Boxplot comparativo por parroquia (USD/m²)</h3><div class="chartbox"><canvas id="parishBox"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Compara las medianas, cuartiles y extremos observados del precio unitario entre parroquias; considera el número de registros. Pasa el cursor sobre un punto para consultar el ID y sus datos; haz clic para fijar la ficha. Si hay puntos cercanos, recórrelos con las flechas.</div></details></div>
     <div><h3>Ranking de mediana del precio por m²</h3><div class="chartbox"><canvas id="sqmRanking"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Ordena las parroquias por su mediana del precio unitario. Una mediana menor indica precios unitarios típicos más bajos, no necesariamente mejor calidad.</div></details></div>
     <div><h3>Distribución acumulada del precio por m² (ECDF)</h3><div class="chartbox"><canvas id="ecdf"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Para un precio por m² dado, la altura indica el porcentaje de registros con un valor menor o igual.</div></details></div>
     <div><h3>Promedio vs. Mediana del valor económico</h3><div class="chartbox"><canvas id="means"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">La separación entre media y mediana puede señalar asimetría o influencia de valores extremos.</div></details></div>
@@ -1370,9 +1381,9 @@ header p{color:#9db7d6}
    <h2>3. Distribuciones y valores atípicos</h2>
    
    <div class="chartgrid">
-    <div><h3>Boxplot de X (con Outliers Tukey)</h3><div class="chartbox"><canvas id="labBoxX"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Caja entre Q1 y Q3, línea de mediana y bigotes de Tukey; los puntos externos son posibles atípicos.</div></details></div>
+    <div><h3>Boxplot de X (con Outliers Tukey)</h3><div class="chartbox"><canvas id="labBoxX"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Caja entre Q1 y Q3, línea de mediana y bigotes de Tukey; los puntos externos son posibles atípicos. Pasa el cursor sobre un punto para consultar el ID y sus datos; haz clic para fijar la ficha. Si hay puntos cercanos, recórrelos con las flechas.</div></details></div>
     <div><h3>Histograma + Curva de Densidad (X)</h3><div class="chartbox"><canvas id="labHistX"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Las barras muestran densidad por intervalo y la curva suaviza la distribución de X.</div></details></div>
-    <div id="labBoxYWrap"><h3>Boxplot de Y (con Outliers Tukey)</h3><div class="chartbox"><canvas id="labBoxY"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Caja entre Q1 y Q3, mediana, bigotes de Tukey y posibles atípicos de Y.</div></details></div>
+    <div id="labBoxYWrap"><h3>Boxplot de Y (con Outliers Tukey)</h3><div class="chartbox"><canvas id="labBoxY"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Caja entre Q1 y Q3, mediana, bigotes de Tukey y posibles atípicos de Y. Pasa el cursor sobre un punto para consultar el ID y sus datos; haz clic para fijar la ficha. Si hay puntos cercanos, recórrelos con las flechas.</div></details></div>
     <div id="labHistYWrap"><h3>Histograma + Curva de Densidad (Y)</h3><div class="chartbox"><canvas id="labHistY"></canvas></div><details class="chart-help"><summary>Interpretación</summary><div class="help-copy">Las barras muestran densidad por intervalo y la curva suaviza la distribución de Y.</div></details></div>
    </div>
   </section>
@@ -1499,10 +1510,11 @@ function destroyMapObj(store,id){if(store[id]){store[id].destroy();delete store[
 function makeChart(store,id,type,data,options={}){
  destroyMapObj(store,id);
  const el=$(id);if(!el)return;
- store[id]=new Chart(el,{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},...options}});
+ store[id]=new Chart(el,{type,data,options:{responsive:true,maintainAspectRatio:false,...hoverChartOptions(options)}});
 }
 
 function showExecutiveSection(tabKey){
+ hideBoxTooltip();
  currentTab=tabKey;
  const groups={
   analysis1:['sec1','sec3'],
@@ -1560,45 +1572,210 @@ function histogram(a,fmt=money){
  return{labels,fullLabels,counts};
 }
 
-function drawBox(canvasId,raw,fmt,fill,stroke){
- destroyMapObj(charts,canvasId);
- const canvas=$(canvasId),parent=canvas.parentElement;
- const w=Math.max(260,parent.clientWidth||320),h=260,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width='100%';canvas.style.height=h+'px';
- const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- const vals=raw.filter(Number.isFinite).sort((x,y)=>x-y);
- if(!vals.length){ctx.fillStyle='#a9c5ed';ctx.font='13px Arial';ctx.fillText('Sin datos disponibles',18,35);return;}
- const q1=quantile(vals,.25),med=median(vals),q3=quantile(vals,.75),mn=vals[0],mx=vals[vals.length-1],pad=28,pw=w-pad*2,sp=mx-mn||1;
- const x=v=>pad+(v-mn)/sp*pw,y=h*.45,bh=54;
- ctx.strokeStyle='#607b98';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,h-52);ctx.lineTo(w-pad,h-52);ctx.stroke();
- ctx.fillStyle='#b9d3f2';ctx.font='10px Arial';ctx.textAlign='center';
- for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,px=x(v);ctx.beginPath();ctx.moveTo(px,h-56);ctx.lineTo(px,h-48);ctx.stroke();ctx.fillText(fmt(v),px,h-32);}
- ctx.strokeStyle='#9bc5e8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(mn),y);ctx.lineTo(x(mx),y);ctx.moveTo(x(mn),y-10);ctx.lineTo(x(mn),y+10);ctx.moveTo(x(mx),y-10);ctx.lineTo(x(mx),y+10);ctx.stroke();
- ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;const bw=Math.max(3,x(q3)-x(q1));ctx.fillRect(x(q1),y-bh/2,bw,bh);ctx.strokeRect(x(q1),y-bh/2,bw,bh);
- ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x(med),y-bh/2);ctx.lineTo(x(med),y+bh/2);ctx.stroke();
- ctx.fillStyle='#dce9f7';ctx.font='11px Arial';ctx.textAlign='left';ctx.fillText(`Q1 ${fmt(q1)} · Med ${fmt(med)} · Q3 ${fmt(q3)}`,pad,20);
- ctx.fillStyle='#9bc5e8';ctx.textAlign='right';ctx.fillText(`Mín: ${fmt(mn)} | Máx: ${fmt(mx)}`,w-pad,h-10);
+// Herramientas de consulta: identidad conservada junto a cada observación.
+function unitValue(v,unit='',digits=2){
+ return Number.isFinite(v)?number(v,digits)+(unit?' '+unit:''):'—';
+}
+function terrainTooltipLines(record){
+ if(!record)return [];
+ const val=num(record.Valor),area=num(record.Metraje);
+ const sqm=num(record['Valor por m2'])??(val!==null&&area>0?val/area:null);
+ const text=v=>clean(v)||'—';
+ return [
+  'Parroquia: '+text(record.Parroquia),
+  'Metraje: '+unitValue(area,'m²'),
+  'Valor: '+unitValue(val,'USD'),
+  'Precio unitario: '+unitValue(sqm,'USD/m²',4),
+  'Ubicación: '+text(record['Rural- Urbano']),
+  'Topografía: '+text(record['Plano - Irregular']),
+  'Servicios básicos: '+text(record['Servicios Basicos']),
+  'Alcantarillado: '+text(record.Alcantarillado),
+  'Evaluación: '+text(record.Evaluacion),
+  'Nombre en la base: '+text(record.Nombre)
+ ];
+}
+function terrainEntries(base,field){
+ return base.map(d=>({value:REL_VARIABLES[field].read(d),record:d,id:d.ID})).filter(e=>Number.isFinite(e.value));
+}
+function labEntry(row,index,column){
+ const record=LAB_RECORDS[index]||null;
+ const idColumn=LAB_HEADERS.findIndex(h=>/^id$/i.test(clean(h)));
+ return {value:row[column],record,id:record?.ID??(idColumn>=0&&row[idColumn]!=null?row[idColumn]:null),rowNumber:index+1,labRow:row};
+}
+function labTooltipLines(e){
+ if(!e?.labRow)return [];
+ return LAB_HEADERS.map((h,i)=>h+': '+(e.labRow[i]===null||e.labRow[i]===undefined?'—':number(e.labRow[i],6)));
+}
+function chartTooltipLabel(c){
+ const d=c.raw, p=c.parsed||{}, xTitle=c.chart?.scales?.x?.options?.title?.text||'X', yTitle=c.chart?.scales?.y?.options?.title?.text||'Y';
+ const fmt=v=>Number.isFinite(v)?(v!==0&&Math.abs(v)<.0001?v.toExponential(6):number(v,6)):'—';
+ if(d&&typeof d==='object'&&Number.isFinite(p.x)&&Number.isFinite(p.y))return [(c.dataset.label||'Punto'),xTitle+': '+fmt(p.x),yTitle+': '+fmt(p.y)];
+ const val=c.chart?.options?.indexAxis==='y'?p.x:p.y;
+ return (c.dataset.label?c.dataset.label+': ':'')+fmt(Number.isFinite(d)?d:val);
+}
+function chartTooltipTitle(items){
+ const first=items[0];if(!first)return '';
+ const raw=first.raw;
+ if(raw?.id!=null)return 'ID '+raw.id;
+ if(raw?.rowNumber!=null)return 'Fila '+raw.rowNumber;
+ return raw&&typeof raw==='object'&&Number.isFinite(raw.x)?'':first.label||'';
+}
+function chartTooltipExtra(c){
+ const raw=c.raw||{};
+ const rec=raw.record||(raw.id!=null&&raw.isLab!==true?DATA.find(d=>String(d.ID)===String(raw.id)):null);
+ return rec?terrainTooltipLines(rec):raw.labRow?labTooltipLines(raw):[];
+}
+function hoverChartOptions(options={}){
+ const plugins=options.plugins||{},tip=plugins.tooltip||{};
+ return {...options,interaction:{mode:'nearest',intersect:false,...options.interaction},
+  plugins:{...plugins,legend:{display:false,...plugins.legend},
+   tooltip:{enabled:true,mode:'nearest',intersect:false,displayColors:false,padding:10,
+    backgroundColor:'#091c31',titleColor:'#e8f5ff',bodyColor:'#d1e6fc',borderColor:'#517d9e',borderWidth:1,
+    ...tip,callbacks:{title:chartTooltipTitle,label:chartTooltipLabel,afterLabel:chartTooltipExtra,...tip.callbacks}}}
+ };
 }
 
-function drawParishBoxPlot(base){
- const canvas=$('parishBox'),parent=canvas.parentElement,w=Math.max(300,parent.clientWidth||360),h=260,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width='100%';canvas.style.height=h+'px';
- const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- const groups=[...new Set(base.map(x=>clean(x.Parroquia)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'))
-  .map(name=>({name,values:base.filter(x=>clean(x.Parroquia)===name).map(x=>num(x['Valor por m2'])??(num(x.Valor)!==null&&num(x.Metraje)>0?num(x.Valor)/num(x.Metraje):null)).filter(v=>v!==null&&Number.isFinite(v))}))
-  .filter(g=>g.values.length);
- if(!groups.length){ctx.fillStyle='#a9c5ed';ctx.font='13px Arial';ctx.fillText('No hay datos suficientes',14,30);return;}
- const all=groups.flatMap(g=>g.values),lo=Math.min(...all),hi=Math.max(...all),sp=hi-lo||1,left=Math.min(118,w*.32),right=16,top=16,rowH=(h-top-28)/groups.length;
- const x=v=>left+(v-lo)/sp*(w-left-right);
- ctx.font='11px Arial';ctx.textBaseline='middle';
- groups.forEach((g,i)=>{
-  const y=top+i*rowH+rowH/2,a=g.values,q1=quantile(a,.25),med=median(a),q3=quantile(a,.75),mn=Math.min(...a),mx=Math.max(...a);
-  ctx.fillStyle='#b9d3f2';ctx.textAlign='right';ctx.fillText(g.name,left-10,y);
-  ctx.strokeStyle='#7ea6d8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(mn),y);ctx.lineTo(x(mx),y);ctx.moveTo(x(mn),y-5);ctx.lineTo(x(mn),y+5);ctx.moveTo(x(mx),y-5);ctx.lineTo(x(mx),y+5);ctx.stroke();
-  const bh=Math.min(24,rowH*.54);ctx.fillStyle='#126f91';ctx.strokeStyle='#4bc8f2';ctx.fillRect(x(q1),y-bh/2,Math.max(2,x(q3)-x(q1)),bh);ctx.strokeRect(x(q1),y-bh/2,Math.max(2,x(q3)-x(q1)),bh);
-  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(med),y-bh/2);ctx.lineTo(x(med),y+bh/2);ctx.stroke();
+// Boxplot con franja de observaciones individuales. Los puntos conservan su X real;
+// solo se desplazan en vertical para separar observaciones cercanas.
+const boxPlotStates=new Map();
+let activeBoxHover=null,boxTooltipEl=null;
+function hideBoxTooltip(){
+ if(boxTooltipEl)boxTooltipEl.hidden=true;
+ activeBoxHover=null;
+}
+function ensureBoxTooltip(){
+ if(boxTooltipEl)return boxTooltipEl;
+ const el=document.createElement('div');el.id='boxRecordTooltip';el.className='box-record-tooltip';el.hidden=true;el.setAttribute('role','status');document.body.appendChild(el);
+ boxTooltipEl=el;return el;
+}
+function showBoxTooltip(hit,near,e,pinned=false,index=0){
+ const el=ensureBoxTooltip();
+ const selected=near?.length?near[index]:hit,entry=selected.entry;
+ el.replaceChildren();
+ const title=document.createElement('strong');
+ title.textContent=entry?(entry.id!=null?(entry.record?'Terreno ID ':'Registro ID ')+entry.id:'Registro · fila '+entry.rowNumber):selected.title;
+ el.appendChild(title);
+ const lines=entry?[selected.label+': '+selected.format(entry.value),selected.outlier?'Posible atípico (criterio Tukey)':'Dentro de los límites de Tukey',...(entry.record?terrainTooltipLines(entry.record):labTooltipLines(entry))]:selected.lines;
+ for(const str of lines){const div=document.createElement('div');div.textContent=str;el.appendChild(div);}
+ const n=near?.length||0;
+ if(n>1){
+  const hint=document.createElement('small');hint.textContent=pinned?'Observación '+(index+1)+' de '+n+' cercanas':'Hay '+n+' puntos cercanos. Haz clic para recorrerlos.';el.appendChild(hint);
+  if(pinned){
+   const row=document.createElement('div');row.className='box-tooltip-controls';
+   for(const [offset,label] of [[-1,'‹ Anterior'],[1,'Siguiente ›']]){
+    const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.addEventListener('click',ev=>{ev.stopPropagation();showBoxTooltip(hit,near,e,true,(index+offset+n)%n);});row.appendChild(btn);
+   }
+   el.appendChild(row);
+  }
+ }
+ if(pinned){
+  const url=entry?.record?.URL;
+  if(url&&/^https?:\/\//i.test(url)){const a=document.createElement('a');a.textContent='Abrir anuncio original';a.href=url;a.target='_blank';a.rel='noopener noreferrer';el.appendChild(a);}
+  const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.className='box-tooltip-close';close.addEventListener('click',hideBoxTooltip);el.appendChild(close);
+ }
+ el.classList.toggle('pinned',pinned);el.hidden=false;
+ const margin=12,px=e.clientX,py=e.clientY;
+ el.style.left='0px';el.style.top='0px';
+ const width=el.offsetWidth,height=el.offsetHeight;
+ el.style.left=Math.max(margin,Math.min(window.innerWidth-width-margin,px+14))+'px';
+ el.style.top=Math.max(margin,Math.min(window.innerHeight-height-margin,py+14))+'px';
+ activeBoxHover={canvas:selected.canvas,pinned};
+}
+function boxPlotHit(state,e){
+ const rect=state.canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return null;
+ const x=(e.clientX-rect.left)*state.width/rect.width,y=(e.clientY-rect.top)*state.height/rect.height;
+ const near=state.points.map(p=>({p,d:Math.hypot(p.x-x,p.y-y)})).filter(q=>q.d<=8).sort((a,b)=>a.d-b.d).map(q=>q.p);
+ if(near.length)return{hit:near[0],near};
+ const hit=state.regions.find(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
+ return hit?{hit,near:[]}:null;
+}
+function bindBoxPlot(canvas){
+ let state=boxPlotStates.get(canvas.id);if(state)return state;
+ state={canvas,points:[],regions:[],width:0,height:0,groups:[]};boxPlotStates.set(canvas.id,state);
+ canvas.setAttribute('aria-label','Boxplot interactivo. Pasa el cursor sobre las cajas y puntos; haz clic para fijar los datos.');
+ canvas.addEventListener('pointermove',e=>{
+  if(activeBoxHover?.pinned)return;
+  const info=boxPlotHit(state,e);canvas.style.cursor=info?'pointer':'default';
+  if(info)showBoxTooltip(info.hit,info.near,e);else if(activeBoxHover?.canvas===canvas)hideBoxTooltip();
  });
- ctx.fillStyle='#91a8c9';ctx.textAlign='left';ctx.fillText('Precio por m² (USD)',left,h-8);
+ canvas.addEventListener('pointerleave',()=>{if(activeBoxHover?.canvas===canvas&&!activeBoxHover.pinned)hideBoxTooltip();});
+ canvas.addEventListener('click',e=>{
+  const info=boxPlotHit(state,e);
+  if(info){e.stopPropagation();showBoxTooltip(info.hit,info.near,e,true);}else hideBoxTooltip();
+ });
+ if(typeof ResizeObserver!=='undefined'){
+  state.observer=new ResizeObserver(()=>{const w=canvas.parentElement.clientWidth;if(w>0&&Math.abs(Math.max(260,w)-state.width)>1)paintRecordBoxPlot(state);});
+  state.observer.observe(canvas.parentElement);
+ }
+ return state;
+}
+document.addEventListener('pointerdown',e=>{if(activeBoxHover?.pinned&&!boxTooltipEl?.contains(e.target)&&e.target!==activeBoxHover.canvas)hideBoxTooltip();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideBoxTooltip();});
+window.addEventListener('scroll',()=>{if(activeBoxHover&&!activeBoxHover.pinned)hideBoxTooltip();},{passive:true});
+function paintRecordBoxPlot(state){
+ const {canvas,groups,format,label,tukey,grouped,fill,stroke}=state;
+ if(activeBoxHover?.canvas===canvas)hideBoxTooltip();
+ const w=Math.max(260,canvas.parentElement.clientWidth||340),h=grouped?Math.max(260,groups.length*67+64):285,dpr=window.devicePixelRatio||1;
+ state.width=w;state.height=h;state.points=[];state.regions=[];
+ canvas.parentElement.style.height=h+'px';canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width='100%';canvas.style.height=h+'px';
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const all=groups.flatMap(g=>g.entries.map(e=>e.value));
+ if(!all.length){ctx.fillStyle='#a9c5ed';ctx.font='13px Arial';ctx.fillText('Sin datos disponibles',14,35);return;}
+ const mn=Math.min(...all),mx=Math.max(...all),span=mx-mn;
+ const padL=grouped?Math.min(115,w*.30):38,padR=30,plotWidth=Math.max(1,w-padL-padR);
+ const x=v=>span?padL+(v-mn)/span*plotWidth:padL+plotWidth/2;
+ const tickY=h-38;
+ ctx.font='10px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#607b98';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(padL,tickY);ctx.lineTo(w-padR,tickY);ctx.stroke();
+ for(let i=0;i<=(span?3:0);i++){
+  const v=mn+span*i/3,xx=x(v);
+  ctx.beginPath();ctx.moveTo(xx,tickY-4);ctx.lineTo(xx,tickY+4);ctx.stroke();ctx.fillStyle='#b9d3f2';ctx.textAlign=!span?'center':i===0?'left':i===3?'right':'center';ctx.fillText(format(v),!span?xx:i===0?padL-5:i===3?w-5:xx,tickY+13);
+ }
+ const rowH=grouped?(h-64)/groups.length:0;
+ groups.forEach((g,i)=>{
+  const sorted=g.entries.filter(e=>Number.isFinite(e.value)).sort((a,b)=>a.value-b.value),a=sorted.map(e=>e.value);
+  if(!a.length)return;
+  const min=a[0],max=a[a.length-1],q1=quantile(a,.25),med=median(a),q3=quantile(a,.75),iqr=q3-q1,lo=q1-1.5*iqr,hi=q3+1.5*iqr;
+  const inside=a.filter(v=>v>=lo&&v<=hi),wl=tukey?(inside[0]??min):min,wh=tukey?(inside[inside.length-1]??max):max;
+  const y=grouped?12+i*rowH+14:82,bh=grouped?18:45;
+  ctx.font='11px Arial';ctx.textAlign=grouped?'right':'left';ctx.textBaseline='middle';ctx.fillStyle='#dce9f7';
+  if(grouped)ctx.fillText(g.name,padL-8,y);else ctx.fillText('Q1 '+format(q1)+' · Mediana '+format(med)+' · Q3 '+format(q3),10,24,w-20);
+  ctx.strokeStyle='#9bc5e8';ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(x(wl),y);ctx.lineTo(x(q1),y);ctx.moveTo(x(q3),y);ctx.lineTo(x(wh),y);
+  ctx.moveTo(x(wl),y-7);ctx.lineTo(x(wl),y+7);ctx.moveTo(x(wh),y-7);ctx.lineTo(x(wh),y+7);ctx.stroke();
+  const boxW=Math.max(3,x(q3)-x(q1));ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.fillRect(x(q1),y-bh/2,boxW,bh);ctx.strokeRect(x(q1),y-bh/2,boxW,bh);
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x(med),y-bh/2);ctx.lineTo(x(med),y+bh/2);ctx.stroke();
+  const lines=['Registros: '+a.length,'Mínimo: '+format(min),'Q1: '+format(q1),'Mediana (Q2): '+format(med),'Q3: '+format(q3),'Máximo: '+format(max),'RIC: '+format(iqr),'Media: '+format(mean(a)),'Bigote inferior: '+format(wl),'Bigote superior: '+format(wh),'Posibles atípicos: '+a.filter(v=>v<lo||v>hi).length];
+  state.regions.push({canvas,left:x(wl)-8,right:x(wh)+8,top:y-bh/2-7,bottom:y+bh/2+7,title:g.name||label,lines});
+  // Franja de puntos con múltiples niveles; el eje horizontal no se altera.
+  const pointTop=grouped?y+18:y+38,lanes=grouped?5:12,spacing=grouped?6:8,lastX=Array(lanes).fill(-Infinity),r=grouped?2.5:3.1;
+  sorted.forEach(entry=>{
+   const xx=x(entry.value);let lane=lastX.findIndex(v=>xx-v>=r*2+2);
+   if(lane<0)lane=lastX.reduce((best,v,j)=>v<lastX[best]?j:best,0);
+   lastX[lane]=xx;const yy=pointTop+lane*spacing,outlier=entry.value<lo||entry.value>hi;
+   ctx.fillStyle=outlier?'#ffc45c':stroke;ctx.strokeStyle='#10263c';ctx.lineWidth=.7;ctx.beginPath();ctx.arc(xx,yy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+   state.points.push({canvas,x:xx,y:yy,entry,label,format,outlier});
+  });
+ });
+ ctx.textAlign='left';ctx.fillStyle='#a9c5ed';ctx.font='10px Arial';ctx.fillText('● Terrenos / registros',10,h-7);
+ ctx.textAlign='right';ctx.fillStyle='#ffc45c';ctx.fillText('● Posibles atípicos (Tukey)',w-10,h-7);
+}
+function setRecordBoxPlot(id,groups,label,format,fill,stroke,tukey=false,grouped=false){
+ const canvas=$(id);if(!canvas)return;
+ const state=bindBoxPlot(canvas);
+ Object.assign(state,{groups:groups.filter(g=>g.entries.length),label,format,fill,stroke,tukey,grouped});
+ paintRecordBoxPlot(state);
+}
+function drawBox(canvasId,base,fmt,fill,stroke){
+ const key=canvasId==='boxArea'?'area':'price';
+ destroyMapObj(charts,canvasId);
+ setRecordBoxPlot(canvasId,[{name:REL_VARIABLES[key].name,entries:terrainEntries(base,key)}],REL_VARIABLES[key].name,fmt,fill,stroke);
+}
+function drawParishBoxPlot(base){
+ const groups=[...new Set(base.map(x=>clean(x.Parroquia)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'))
+  .map(name=>({name,entries:terrainEntries(base.filter(x=>clean(x.Parroquia)===name),'sqm')}));
+ setRecordBoxPlot('parishBox',groups,'Precio por m²',v=>unitValue(v,'USD/m²',2),'#126f91','#4bc8f2',false,true);
 }
 
 // ==================== MAPA CON POLÍGONOS Y DOS VISTAS ====================
@@ -1745,8 +1922,8 @@ function update(){
  drawSingleSpread('sdAreaChart','Metraje',sdX,'m²','#18b7e8','sdAreaValue');
  drawSingleSpread('sdValueChart','Valor económico',sdY,'USD','#16c995','sdValueValue');
 
- drawBox('box',prices,money,'#124f73','#35c2ee');
- drawBox('boxArea',areas,v=>number(v,0)+' m²','#0f564b','#24d4a4');
+ drawBox('box',d,v=>unitValue(v,'USD'),'#124f73','#35c2ee');
+ drawBox('boxArea',d,v=>unitValue(v,'m²'),'#0f564b','#24d4a4');
 
  // Gráficos Sección 2
  refreshHistograms(prices,sqm);
@@ -1756,11 +1933,11 @@ function update(){
   const vals=d.filter(x=>clean(x.Parroquia)===n).map(x=>num(x['Valor por m2'])??(num(x.Valor)/num(x.Metraje))).filter(Number.isFinite);
   return{n,v:median(vals)};
  }).filter(r=>r.v!==null).sort((a,b)=>a.v-b.v);
- makeChart(charts,'sqmRanking','bar',{labels:pRank.map(r=>r.n),datasets:[{data:pRank.map(r=>r.v),backgroundColor:'#18b7e8'}]},{indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{callback:v=>money(v)}}}});
+ makeChart(charts,'sqmRanking','bar',{labels:pRank.map(r=>r.n),datasets:[{label:'Mediana (USD/m²)',data:pRank.map(r=>r.v),backgroundColor:'#18b7e8'}]},{indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{callback:v=>money(v)}}}});
 
- const sortedSqm=[...sqm].sort((a,b)=>a-b);
- makeChart(charts,'ecdf','scatter',{datasets:[{type:'line',label:'% acumulado',data:sortedSqm.map((v,i)=>({x:v,y:(i+1)/sortedSqm.length*100})),borderColor:'#16c995',pointRadius:0,stepped:'before',borderWidth:2,fill:false}]},{plugins:{legend:{display:true}},scales:{x:{type:'linear',title:{display:true,text:'USD/m²'},ticks:{callback:v=>money(v)}},y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}});
- makeChart(charts,'means','bar',{labels:['Promedio','Mediana'],datasets:[{data:[avgY,medY],backgroundColor:['#e0a63b','#16c99a']}]},{scales:{y:{ticks:{callback:v=>money(v)}}}});
+ const sortedSqm=terrainEntries(d,'sqm').sort((a,b)=>a.value-b.value);
+ makeChart(charts,'ecdf','scatter',{datasets:[{type:'line',label:'% acumulado',data:sortedSqm.map((v,i)=>({x:v.value,y:(i+1)/sortedSqm.length*100,id:v.id,record:v.record})),borderColor:'#16c995',pointRadius:0,stepped:'before',borderWidth:2,fill:false}]},{plugins:{legend:{display:true}},scales:{x:{type:'linear',title:{display:true,text:'USD/m²'},ticks:{callback:v=>money(v)}},y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}});
+ makeChart(charts,'means','bar',{labels:['Promedio','Mediana'],datasets:[{label:'Valor económico (USD)',data:[avgY,medY],backgroundColor:['#e0a63b','#16c99a']}]},{scales:{y:{ticks:{callback:v=>money(v)}}}});
 
  if(select.value==='Santa Isabel')setText('mapstatus','Santa Isabel pertenece a otro cantón del Azuay; sus registros se incluyen en los cálculos, pero no en el mapa de Cuenca.');
  else setText('mapstatus',select.value==='Todas'?'Se muestran las parroquias de Cuenca incluidas en la base.':'Parroquia seleccionada: '+select.value+'.');
@@ -2112,7 +2289,7 @@ function updateRelationshipDashboard(base,resetSliders=false){
  setText('relEquation',`Recta interactiva actual: ${relEquationText(theta0,theta1)}`);
 
  makeChart(relationshipCharts,'relScatter','scatter',{datasets:[
-  {label:'Terrenos reales',data:relPts.map(p=>({x:p.x,y:p.y})),backgroundColor:'#18b7e8',pointRadius:4},
+  {label:'Terrenos reales',data:relPts.map(p=>({x:p.x,y:p.y,id:p.id})),backgroundColor:'#18b7e8',pointRadius:4},
   {label:'Modelo interactivo (θ₀, θ₁)',data:[{x:xMin,y:theta0+theta1*xMin},{x:xMax,y:theta0+theta1*xMax}],showLine:true,borderColor:'#ffc45c',pointRadius:0,borderWidth:3},
   {label:'Regresión óptima (MCO)',data:[{x:xMin,y:f.intercept+f.slope*xMin},{x:xMax,y:f.intercept+f.slope*xMax}],showLine:true,borderColor:'#16c995',pointRadius:0,borderWidth:2,borderDash:[6,4]},
   {label:'Predicción MCO',data:[],backgroundColor:'#16c995',borderColor:'#fff',borderWidth:2,pointStyle:'rectRot',pointRadius:9,order:-1},
@@ -2167,20 +2344,20 @@ function updateResidualsAndConclusions(base){
 
  const pMin=Math.min(...rows.map(r=>r.pred)),pMax=Math.max(...rows.map(r=>r.pred));
  makeChart(residualCharts,'resScatter','scatter',{datasets:[
-  {label:'Residuos (eᵢ)',data:rows.map(r=>({x:r.pred,y:r.res})),backgroundColor:'#18b7e8',pointRadius:4},
+  {label:'Residuos (eᵢ)',data:rows.map(r=>({x:r.pred,y:r.res,id:r.id})),backgroundColor:'#18b7e8',pointRadius:4},
   {label:'Cero (e=0)',data:[{x:pMin,y:0},{x:pMax,y:0}],showLine:true,borderColor:'#ff6680',borderDash:[6,4],borderWidth:2,pointRadius:0}
  ]},{plugins:{legend:{display:true}},scales:{x:{type:'linear',title:{display:true,text:'Predicción de '+relAxis(yMeta)},ticks:{callback:v=>relFormat(Number(v),'',4)}},y:{title:{display:true,text:'Residuo e = Y − Ŷ ('+yMeta.unit+')'},ticks:{callback:v=>relFormat(Number(v),'',4)}}}});
 
  const mnR=Math.min(...resArr),mxR=Math.max(...resArr),bins=7,wR=(mxR-mnR||1)/bins,cntR=Array(bins).fill(0);
  resArr.forEach(v=>cntR[Math.min(bins-1,Math.floor((v-mnR)/wR))]++);
  makeChart(residualCharts,'resHist','bar',{
-  labels:cntR.map((_,i)=>`${relFormat(mnR+i*wR,'',4)}`),
-  datasets:[{data:cntR,backgroundColor:'#16c995'}]
+  labels:cntR.map((_,i)=>`[${relFormat(mnR+i*wR,'',4)}, ${relFormat(mnR+(i+1)*wR,'',4)}${i===bins-1?']':')'}`),
+  datasets:[{label:'Frecuencia',data:cntR,backgroundColor:'#16c995'}]
  },{scales:{x:{ticks:{maxRotation:25,font:{size:9}}},y:{beginAtZero:true,title:{display:true,text:'Frecuencia'}}}});
 
  const aMin=Math.min(...rows.map(r=>r.actual),pMin),aMax=Math.max(...rows.map(r=>r.actual),pMax);
  makeChart(residualCharts,'resActualPred','scatter',{datasets:[
-  {label:'Terrenos',data:rows.map(r=>({x:r.pred,y:r.actual})),backgroundColor:'#ffc45c',pointRadius:4},
+  {label:'Terrenos',data:rows.map(r=>({x:r.pred,y:r.actual,id:r.id})),backgroundColor:'#ffc45c',pointRadius:4},
   {label:'Ajuste perfecto (Y=Ŷ)',data:[{x:aMin,y:aMin},{x:aMax,y:aMax}],showLine:true,borderColor:'#16c995',borderDash:[5,4],borderWidth:2,pointRadius:0}
  ]},{plugins:{legend:{display:true}},scales:{x:{type:'linear',title:{display:true,text:'Predicho Ŷ ('+yMeta.unit+')'},ticks:{callback:v=>relFormat(Number(v),'',4)}},y:{title:{display:true,text:'Real Y ('+yMeta.unit+')'},ticks:{callback:v=>relFormat(Number(v),'',4)}}}});
 
@@ -2489,7 +2666,7 @@ async function generateDashboardPdf(){
 
 $('exportPdf').addEventListener('click',generateDashboardPdf);
 // ==================== LABORATORIO UNIVERSAL (NUEVOS DATOS + TODAS LAS MEDIDAS) ====================
-let LAB_HEADERS=[],LAB_ROWS=[],labCharts={},labReady=false;
+let LAB_HEADERS=[],LAB_ROWS=[],LAB_RECORDS=[],labCharts={},labReady=false;
 
 function labSmartNum(str){
  if(str===null||str===undefined)return null;
@@ -2522,8 +2699,8 @@ function labParseText(raw){
  return{headers,rows};
 }
 
-function labPopulateSelects(headers,rows){
- LAB_HEADERS=headers;LAB_ROWS=rows;
+function labPopulateSelects(headers,rows,records=[]){
+ LAB_HEADERS=headers;LAB_ROWS=rows;LAB_RECORDS=records;
  const opts=headers.map((h,i)=>`<option value="${i}">${h}</option>`).join('');
  $('labColX').innerHTML=opts||'<option value="">Sin columnas</option>';
  $('labColY').innerHTML='<option value="-1">Ninguna (Solo 1 variable)</option>'+opts;
@@ -2536,9 +2713,10 @@ function labPopulateSelects(headers,rows){
 
 function labLoadCuenca(){
  const cur=filtered();
- const rows=cur.map(d=>[num(d.Metraje),num(d.Valor),num(d['Valor por m2'])]).filter(r=>r[0]!==null||r[1]!==null);
+ const records=cur.filter(d=>num(d.Metraje)!==null||num(d.Valor)!==null);
+ const rows=records.map(d=>[num(d.Metraje),num(d.Valor),REL_VARIABLES.sqm.read(d)]);
  $('labPaste').value='';
- labPopulateSelects(['Metraje (m2)','Valor (USD)','Valor por m2'],rows);
+ labPopulateSelects(['Metraje (m2)','Valor (USD)','Valor por m2'],rows,records);
 }
 
 function labLoadDemo(){
@@ -2598,40 +2776,11 @@ function labStats1D(raw,weights=null){
  return{n,sorted,mn,mx,range:mx-mn,m,med,modes,modeTxt,geom,harm,weighted,dm,varS,varP,sdS,sdP,cvS,q1,q3,iqr,li,ls,outliers,wLow,wHigh,deciles,pearson1,pearson2,fisherSkew,kurtRaw,kurtExcess,skewLabel,kurtLabel};
 }
 
-function labDrawBoxplot(canvasId,st,colorFill,colorStroke){
+function labDrawBoxplot(canvasId,st,colorFill,colorStroke,column){
  destroyMapObj(labCharts,canvasId);
- const canvas=$(canvasId),parent=canvas.parentElement;
- const w=Math.max(260,parent.clientWidth||340),h=260,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width='100%';canvas.style.height=h+'px';
- const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- if(!st){ctx.fillStyle='#a9c5ed';ctx.font='13px Arial';ctx.fillText('Sin datos disponibles',18,40);return;}
- const mn=st.mn,mx=st.mx,sp=mx-mn||1,pad=34,pw=w-pad*2,x=v=>pad+(v-mn)/sp*pw,y=h*.47,bh=54;
- ctx.strokeStyle='#607b98';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,h-48);ctx.lineTo(w-pad,h-48);ctx.stroke();
- ctx.fillStyle='#b9d3f2';ctx.font='10px Arial';ctx.textAlign='center';
- for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,px=x(v);ctx.beginPath();ctx.moveTo(px,h-52);ctx.lineTo(px,h-44);ctx.stroke();ctx.fillText(number(v,2),px,h-30);}
- // Bigotes hasta wLow y wHigh (Tukey)
- ctx.strokeStyle='#9bc5e8';ctx.lineWidth=2;ctx.beginPath();
- ctx.moveTo(x(st.wLow),y);ctx.lineTo(x(st.q1),y);
- ctx.moveTo(x(st.q3),y);ctx.lineTo(x(st.wHigh),y);
- ctx.moveTo(x(st.wLow),y-11);ctx.lineTo(x(st.wLow),y+11);
- ctx.moveTo(x(st.wHigh),y-11);ctx.lineTo(x(st.wHigh),y+11);
- ctx.stroke();
- // Caja Q1 - Q3
- ctx.fillStyle=colorFill;ctx.strokeStyle=colorStroke;ctx.lineWidth=2;
- const bw=Math.max(3,x(st.q3)-x(st.q1));
- ctx.fillRect(x(st.q1),y-bh/2,bw,bh);ctx.strokeRect(x(st.q1),y-bh/2,bw,bh);
- // Mediana y Media (rombo)
- ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x(st.med),y-bh/2);ctx.lineTo(x(st.med),y+bh/2);ctx.stroke();
- ctx.fillStyle='#16c995';ctx.beginPath();ctx.arc(x(st.m),y,4,0,Math.PI*2);ctx.fill();
- // Outliers como puntos ámbar
- st.outliers.forEach(ov=>{
-  ctx.fillStyle='#ffc45c';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
-  ctx.beginPath();ctx.arc(x(ov),y,5,0,Math.PI*2);ctx.fill();ctx.stroke();
- });
- ctx.fillStyle='#dce9f7';ctx.font='11px Arial';ctx.textAlign='left';
- ctx.fillText(`Q1 ${number(st.q1,2)} · Med ${number(st.med,2)} · Q3 ${number(st.q3,2)}`,pad,20);
- ctx.fillStyle='#ffc45c';ctx.textAlign='right';
- ctx.fillText(`Outliers: ${st.outliers.length} (punto verde = Media)`,w-pad,h-10);
+ const label=LAB_HEADERS[column]||'Variable';
+ const entries=LAB_ROWS.map((r,i)=>labEntry(r,i,column)).filter(e=>Number.isFinite(e.value));
+ setRecordBoxPlot(canvasId,[{name:label,entries}],label,v=>number(v,6),colorFill,colorStroke,true);
 }
 
 function labDrawHistKDE(canvasId,st,barColor,lineColor){
@@ -2657,11 +2806,11 @@ function labDrawHistKDE(canvasId,st,barColor,lineColor){
    {type:'bar',label:'Densidad (Histograma)',data:centers.map((c,i)=>({x:c,y:densities[i]})),backgroundColor:barColor,borderColor:lineColor,borderWidth:1,barPercentage:.95,categoryPercentage:1},
    {type:'line',label:'Curva de Densidad (KDE)',data:kdePoints,borderColor:'#ffc45c',backgroundColor:'rgba(255,196,92,0.12)',borderWidth:2.5,pointRadius:0,tension:.35,fill:true}
   ]},
-  options:{
+  options:hoverChartOptions({
    responsive:true,maintainAspectRatio:false,
-   plugins:{legend:{display:true},tooltip:{callbacks:{label:c=>c.datasetIndex===0?`Densidad: ${c.raw.y.toExponential(2)} (Conteo: ${counts[c.dataIndex]})`:`KDE: ${c.raw.y.toExponential(2)}`}}},
+   plugins:{legend:{display:true},tooltip:{callbacks:{label:c=>c.datasetIndex===0?[`Intervalo: ${number(mn+c.dataIndex*w,6)} – ${number(mn+(c.dataIndex+1)*w,6)}`,`Densidad: ${c.raw.y.toExponential(6)}`,`Conteo: ${counts[c.dataIndex]}`]:[`Valor: ${number(c.raw.x,6)}`,`KDE: ${c.raw.y.toExponential(6)}`]}}},
    scales:{x:{type:'linear',title:{display:true,text:'Valor'}},y:{beginAtZero:true,title:{display:true,text:'Densidad'}}}
-  }
+  })
  });
 }
 
@@ -2730,19 +2879,19 @@ function labRun(){
  const fmtOut=st=>st.outliers.length?`${st.outliers.length} atípico(s): [${st.outliers.slice(0,15).map(v=>number(v,2)).join(', ')}${st.outliers.length>15?'…':''}]`:'0 atípicos';
  $('labOutliersBox').innerHTML=`<b>Outliers en ${nameX}:</b> ${stX?fmtOut(stX):'—'}`+(stY?`<br><b>Outliers en ${nameY}:</b> ${fmtOut(stY)}`:'');
 
- labDrawBoxplot('labBoxX',stX,'#124f73','#35c2ee');
+ labDrawBoxplot('labBoxX',stX,'#124f73','#35c2ee',ix);
  labDrawHistKDE('labHistX',stX,'rgba(24,183,232,0.45)','#18b7e8');
  $('labBoxYWrap').style.display=stY?'block':'none';
  $('labHistYWrap').style.display=stY?'block':'none';
  if(stY){
-  labDrawBoxplot('labBoxY',stY,'#0f564b','#24d4a4');
+  labDrawBoxplot('labBoxY',stY,'#0f564b','#24d4a4',iy);
   labDrawHistKDE('labHistY',stY,'rgba(22,201,149,0.45)','#16c995');
  }
 
  // Bivariado
  $('labBivariatePanel').style.display=(iy>=0)?'block':'none';
  if(iy>=0){
-  const pts=LAB_ROWS.map(r=>({x:r[ix],y:r[iy]})).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
+  const pts=LAB_ROWS.map((r,i)=>({...labEntry(r,i,ix),x:r[ix],y:r[iy],isLab:true})).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
   const fit=fitOLS(pts);
   if(fit){
    const covP=fit.sxy/fit.n,rho=labSpearman(pts);
@@ -2760,7 +2909,7 @@ function labRun(){
     {label:'Datos (X, Y)',data:pts,backgroundColor:'#18b7e8',pointRadius:4},
     {label:'Recta MCO',data:[{x:xMn,y:fit.intercept+fit.slope*xMn},{x:xMx,y:fit.intercept+fit.slope*xMx}],showLine:true,borderColor:'#16c995',borderWidth:3,pointRadius:0}
    ]},{plugins:{legend:{display:true}},scales:{x:{type:'linear',title:{display:true,text:nameX}},y:{title:{display:true,text:nameY}}}});
-   const resPts=pts.map(p=>{const yh=fit.intercept+fit.slope*p.x;return{x:yh,y:p.y-yh};});
+   const resPts=pts.map(p=>{const yh=fit.intercept+fit.slope*p.x;return{...p,x:yh,y:p.y-yh};});
    const pMn=Math.min(...resPts.map(p=>p.x)),pMx=Math.max(...resPts.map(p=>p.x));
    makeChart(labCharts,'labResPlot','scatter',{datasets:[
     {label:'Residuos eᵢ',data:resPts,backgroundColor:'#ffc45c',pointRadius:4},
@@ -3049,7 +3198,7 @@ function numberLine(group,title,markers,domain,unit,interpretation){
   return {label:m.label+': '+number(m.value,2),data:[{x:m.value,y:0},{x:m.value,y:.46+(i%3)*.22}],borderColor:color,backgroundColor:color,borderWidth:2,pointRadius:[0,6],pointHoverRadius:[0,9],showLine:true,tension:0};
  })];
  makeChart(measureStore(group),group+'Chart','scatter',{datasets},{
-  animation:false,plugins:{legend:{display:true,position:'bottom',labels:{filter:item=>item.datasetIndex!==0,boxWidth:10,boxHeight:10,font:{size:10}}},tooltip:{filter:item=>item.datasetIndex>0&&item.dataIndex===1,callbacks:{label:c=>c.dataset.label+' '+unit}}},
+  animation:false,plugins:{legend:{display:true,position:'bottom',labels:{filter:item=>item.datasetIndex!==0,boxWidth:10,boxHeight:10,font:{size:10}}},tooltip:{filter:item=>item.datasetIndex>0&&item.dataIndex===1,callbacks:{label:c=>c.dataset.label.split(':')[0]+': '+number(c.parsed.x,6)+' '+unit}}},
   scales:{x:{type:'linear',min:low,max:high,title:{display:true,text:unit},ticks:{callback:v=>number(Number(v),2),maxTicksLimit:7},grid:{color:'rgba(150,185,216,.12)'}},y:{min:-.08,max:1.12,display:false}}
  });
 }
@@ -3117,8 +3266,8 @@ function renderMeasureGraph(group){
  if(group==='errors'){
   if(key==='residual'){
    const ds=[];
-   if(fit)ds.push({label:'Residuos MCO',data:pts.map(p=>({x:p.x,y:p.y-(fit.intercept+fit.slope*p.x)})),pointRadius:3,backgroundColor:'#16c995'});
-   if(fit&&Number.isFinite(b0)&&Number.isFinite(b1))ds.push({label:'Residuos interactivos',data:pts.map(p=>({x:p.x,y:p.y-(b0+b1*p.x)})),pointRadius:3,backgroundColor:'#ffc45c'});
+   if(fit)ds.push({label:'Residuos MCO',data:pts.map(p=>({x:p.x,y:p.y-(fit.intercept+fit.slope*p.x),id:p.id})),pointRadius:3,backgroundColor:'#16c995'});
+   if(fit&&Number.isFinite(b0)&&Number.isFinite(b1))ds.push({label:'Residuos interactivos',data:pts.map(p=>({x:p.x,y:p.y-(b0+b1*p.x),id:p.id})),pointRadius:3,backgroundColor:'#ffc45c'});
    graphStart(group,'Residuos individuales','El residuo es Y observado menos Y estimado. Observa la dispersión y posibles patrones.',!ds.length);
    makeChart(measureStore(group),group+'Chart','scatter',{datasets:ds},{animation:false,plugins:{legend:{display:true,position:'bottom'}},scales:{x:{type:'linear',title:{display:true,text:relAxis(x)}},y:{title:{display:true,text:'Residuo ('+y.unit+')'}}}});return;
   }
@@ -3150,8 +3299,8 @@ $('extraSpreadDrawer').addEventListener('toggle',()=>{
  if(!$('extraSpreadDrawer').open)return;
  setTimeout(()=>{
   Object.values(charts).forEach(c=>c?.resize());
-  drawBox('box',descStats[1]?.sorted||[],money,'#124f73','#35c2ee');
-  drawBox('boxArea',descStats[0]?.sorted||[],v=>number(v,0)+' m²','#0f564b','#24d4a4');
+  drawBox('box',filtered(),v=>unitValue(v,'USD'),'#124f73','#35c2ee');
+  drawBox('boxArea',filtered(),v=>unitValue(v,'m²'),'#0f564b','#24d4a4');
  },70);
 });
 
@@ -3218,7 +3367,7 @@ function renderPositionExplorer(){
   {label:'Cuantiles',data,showLine:true,borderColor:'#84acbf',pointRadius:0,borderWidth:2,tension:0},
   {label:'Posición actual',data:vertical,showLine:true,borderDash:[4,4],borderColor:'#c9b07d',pointRadius:0,borderWidth:1.5},
   {label:'Cuantil seleccionado',data:point,pointRadius:7,pointHoverRadius:9,backgroundColor:'#ddc494',borderColor:'#e9e2d0',borderWidth:2}
- ]},{animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'P'+number(c.parsed.x,0)+': '+statValue(c.parsed.y,unit)}}},scales:{
+ ]},{animation:false,plugins:{legend:{display:false},tooltip:{filter:c=>c.datasetIndex!==1,callbacks:{label:c=>'P'+number(c.parsed.x,0)+': '+statValue(c.parsed.y,unit)}}},scales:{
   x:{type:'linear',min:0,max:100,ticks:{stepSize:25,callback:v=>v+'%'},title:{display:true,text:'Posición acumulada'},grid:{color:'rgba(170,192,207,.12)'}},
   y:{title:{display:true,text:unit},ticks:{callback:v=>number(v,2)},grid:{color:'rgba(170,192,207,.12)'}}
  }});
@@ -3274,7 +3423,7 @@ function renderInteractiveHistogram(id,warning=''){
  status.classList.toggle('warn',Boolean(warning));
  setText(id+'HistStatus',warning||(data.n===0?'Sin datos válidos.':constant?'Todos los datos son iguales: una única clase, amplitud 0.':`${count} clases · h = ${number(data.width,digits)} ${state.unit} · n = ${data.n}`));
  makeChart(charts,id,'bar',{labels,datasets:[{label:'Frecuencia',data:data.counts,backgroundColor:state.color,borderColor:'#405d6a',borderWidth:1,categoryPercentage:1,barPercentage:1}]},{
-  animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>labels[items[0]?.dataIndex]||'',label:c=>`Frecuencia: ${c.raw} (${number(c.raw/data.n*100,2)}%)`}}},
+  animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>labels[items[0]?.dataIndex]||'',label:c=>[`Frecuencia: ${c.raw} (${number(c.raw/data.n*100,2)}%)`,`Amplitud: ${number(data.width,digits)} ${state.unit}`,`Frec. acumulada: ${data.counts.slice(0,c.dataIndex+1).reduce((a,b)=>a+b,0)}`]}}},
   scales:{x:{ticks:{autoSkip:true,maxTicksLimit:6,maxRotation:0,font:{size:10}},title:{display:true,text:'Intervalos ('+state.unit+')'},grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'Terrenos'},ticks:{precision:0},grid:{color:'rgba(170,192,207,.12)'}}}
  });
  return true;
